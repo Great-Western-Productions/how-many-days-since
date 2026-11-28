@@ -120,17 +120,16 @@ test.describe('Count', () => {
     expect(faq.mainEntity[1].acceptedAnswer.text).toBe((await page.locator('[data-reverse-count] [data-count-statement]').textContent())!.trim());
   });
 
-  test('states each count with today, the last win and the method beside its counter', async ({ page }) => {
+  test('states each count with today and the last win beside its counter', async ({ page }) => {
     // 7:00 AM Eastern on 2026-12-01.
     await page.clock.install({ time: new Date('2026-12-01T12:00:00Z') });
     await page.goto('/');
 
-    const method = "The count is the number of calendar days from the date of that game to today's date in Eastern Time.";
     await expect(page.locator('[data-live-count] [data-count-statement]')).toHaveText(
-      `As of Tuesday, December 1, 2026, it has been 731 days since Michigan last beat Ohio State. Michigan won 13-10 in Columbus on November 30, 2024. ${method}`
+      `As of Tuesday, December 1, 2026, it has been 731 days since Michigan last beat Ohio State. Michigan won 13-10 in Columbus on November 30, 2024.`
     );
     await expect(page.locator('[data-reverse-count] [data-count-statement]')).toHaveText(
-      `As of Tuesday, December 1, 2026, it has been 3 days since Ohio State last beat Michigan. Ohio State won ${score2026} in Columbus on November 28, 2026. ${method}`
+      `As of Tuesday, December 1, 2026, it has been 3 days since Ohio State last beat Michigan. Ohio State won ${score2026} in Columbus on November 28, 2026.`
     );
   });
 

@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { COUNT_METHOD, countStatement } from '../count-statement';
+import { countStatement } from '../count-statement';
 import { lastMichiganWin, lastOhioStateWin } from '../rivalry-anchors';
 
 const TODAY = 'Tuesday, November 24, 2026';
 
 describe('countStatement', () => {
-  it('states the count, today, the last win and the method in one passage', () => {
+  it('states the count, today and the last win in one passage', () => {
     expect(countStatement(lastMichiganWin, 724, TODAY)).toBe(
       'As of Tuesday, November 24, 2026, it has been 724 days since Michigan last beat Ohio State. ' +
-        'Michigan won 13-10 in Columbus on November 30, 2024. ' +
-        "The count is the number of calendar days from the date of that game to today's date in Eastern Time."
+        'Michigan won 13-10 in Columbus on November 30, 2024.'
     );
   });
 
@@ -24,8 +23,8 @@ describe('countStatement', () => {
     expect(countStatement(lastMichiganWin, 1000, TODAY)).toContain('it has been 1,000 days since');
   });
 
-  it('ends on the method, so a quoted passage carries how the number is reached', () => {
-    expect(countStatement(lastOhioStateWin, 360, TODAY).endsWith(COUNT_METHOD)).toBe(true);
+  it('ends on the last win', () => {
+    expect(countStatement(lastOhioStateWin, 360, TODAY).endsWith(`on ${lastOhioStateWin.longDate}.`)).toBe(true);
   });
 
   it('needs the four facts a page hands its script, and no more', () => {

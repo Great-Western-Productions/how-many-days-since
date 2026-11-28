@@ -26,7 +26,7 @@ const title = 'Days Since Michigan Beat Ohio State & Ohio State Beat Michigan';
 const description = `${formatCount(days)} ${dayWord(days)} since Michigan beat Ohio State. ${formatCount(reverseDays)} ${dayWord(reverseDays)} since Ohio State beat Michigan. Last results: Michigan ${lastMichiganWin.score} in ${lastMichiganWin.location} (${lastMichiganWin.longDate}); Ohio State ${lastOhioStateWin.score} in ${lastOhioStateWin.location} (${lastOhioStateWin.longDate}).`;
 // The same two questions the page answers, with the live numbers, so the
 // answer engines have a dated source. Each answer is the statement printed
-// beside its counter: the count, today's date, the last win and the method.
+// beside its counter: the count, today's date and the last win.
 // Server-rendered per request, so the numbers match the counters on every visit.
 const faqSchema = {
   '@context': 'https://schema.org',

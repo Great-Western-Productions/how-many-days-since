@@ -23,7 +23,7 @@ const dayWord = (count: number) => (count === 1 ? 'day' : 'days');
 
 const title = 'How Many Days Since Ohio State Beat Michigan?';
 const description = `${formatCount(days)} ${dayWord(days)} since Ohio State beat Michigan. OSU last won ${lastOhioStateWin.score} in ${lastOhioStateWin.location} on ${lastOhioStateWin.longDate}. Next meeting: ${nextGameDateLabel(nextRivalryGame)} in ${nextRivalryGame.location}.`;
-// The statement printed under the counter: the count, today's date, the last win and the method.
+// The statement printed under the counter: the count, today's date and the last win.
 const countAnswer = countStatement(lastOhioStateWin, days, date);
 // The statement sits under the counter, so the OSU phrasing gets the short form.
 const osuAnswer = `${formatDayCount(days)}, as of ${date}. The count starts from Ohio State's ${lastOhioStateWin.score} win in ${lastOhioStateWin.location} on ${lastOhioStateWin.longDate}.`;

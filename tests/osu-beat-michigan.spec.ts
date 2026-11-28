@@ -29,9 +29,9 @@ test.describe('Days since Ohio State beat Michigan', () => {
 
     await expect(page.locator('[data-osu-count]')).toHaveAttribute('data-reference-date', '2026-11-28T17:00:00Z');
     await expect(page.locator('#osu_days_count')).toHaveText('3');
-    // The sentence under the counter carries the count, both dates and the method.
+    // The sentence under the counter carries the count and both dates.
     await expect(page.locator('[data-osu-count] [data-count-statement]')).toHaveText(
-      `As of Tuesday, December 1, 2026, it has been 3 days since Ohio State last beat Michigan. Ohio State won ${score2026} in Columbus on November 28, 2026. The count is the number of calendar days from the date of that game to today's date in Eastern Time.`
+      `As of Tuesday, December 1, 2026, it has been 3 days since Ohio State last beat Michigan. Ohio State won ${score2026} in Columbus on November 28, 2026.`
     );
     await expect(page.getByText(`Last Ohio State win: November 28, 2026 - ${score2026}, Columbus.`)).toBeVisible();
   });
