@@ -132,7 +132,8 @@ test.describe('Count', () => {
     await expect(count).toBeVisible();
     expect(Number((await count.textContent())?.replaceAll(',', ''))).toBeGreaterThanOrEqual(0);
     await expect(page.getByText('ALL-TIME SERIES (M-OSU-T), 1897-2026')).toBeVisible();
-    await expect(page.getByText('NEXT GAME: November 27, 2027 (expected) - Ann Arbor.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'NEXT GAME: Ann Arbor →' })).toHaveAttribute('href', '/countdown/');
+
   });
 
   test('keeps the Share ribbon aligned to the content and removes image captions', async ({ page }) => {

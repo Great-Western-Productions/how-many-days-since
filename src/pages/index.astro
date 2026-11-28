@@ -4,7 +4,7 @@ import SiteShell from '../components/SiteShell.astro';
 import games from '../data/rivalry-games.json';
 import { calcDaysSince } from '../lib/days';
 import { formatCount } from '../lib/share-graphic';
-import { nextGameDateLabel, nextRivalryGame } from '../lib/next-rivalry-game';
+import { nextRivalryGame } from '../lib/next-rivalry-game';
 import { earliestGame, lastMichiganWin, lastOhioStateWin, latestGame } from '../lib/rivalry-anchors';
 import { GWA_FILM_STILL, GWA_PLACEMENT, gwaFilmEmbedUrl, gwaSiteUrl } from '../lib/gwa-house-ad';
 
@@ -52,8 +52,8 @@ const hostClass = nextRivalryGame.homeTeam.name.startsWith('Ohio State') ? 'osu'
 ---
 <SiteShell active="count" title={title} description={description} schema={faqSchema}>
   <ShareGraphic slot="nav-share" referenceDate={lastMichiganWin.iso} siteUrl="https://howmanydayssincemichiganhasbeatenohiostate.com" />
-  <section class="count" data-live-count data-reference-date={lastMichiganWin.iso}><h1>HOW MANY DAYS SINCE <span class="mich">MICHIGAN</span> HAS BEATEN <span class="osu">OHIO STATE</span>? <small class="h1-reverse">AND HOW MANY DAYS SINCE <span class="osu">OHIO STATE</span> BEAT <span class="mich">MICHIGAN</span>?</small></h1><p class="date" data-current-date>{date}</p><p class="counter" aria-live="polite"><strong id="days_count">{formatCount(days)}</strong> <span>DAYS</span></p><p class="last">Last <b class="mich">Michigan</b> win: {lastMichiganWin.longDate} - {lastMichiganWin.score}, {lastMichiganWin.location}.<br />Last <b class="osu">Ohio State</b> win: {lastOhioStateWin.longDate} - {lastOhioStateWin.score}, {lastOhioStateWin.location}.<br /><a class="next-game-link" href="/countdown/"><b>NEXT GAME:</b> {nextGameDateLabel(nextRivalryGame)} - <span class={hostClass}>{nextRivalryGame.location}</span>.</a></p></section>
-  <section class="reverse-count" data-reverse-count data-reference-date={lastOhioStateWin.iso} aria-labelledby="reverse-heading"><h2 id="reverse-heading">DAYS SINCE <span class="osu">OHIO STATE</span> BEAT <span class="mich">MICHIGAN</span></h2><p class="reverse-counter" aria-live="polite"><strong id="reverse_days_count">{formatCount(reverseDays)}</strong> <span>DAYS</span></p><p class="last">Ohio State won {lastOhioStateWin.score} in {lastOhioStateWin.location} on {lastOhioStateWin.longDate}.<br /><a class="reverse-page-link" href="/days-since-ohio-state-beat-michigan/">The Ohio State count on its own page →</a></p></section>
+  <section class="count" data-live-count data-reference-date={lastMichiganWin.iso}><h1>HOW MANY DAYS SINCE <span class="mich">MICHIGAN</span> HAS BEATEN <span class="osu">OHIO STATE</span>? <small class="h1-reverse">AND HOW MANY DAYS SINCE <span class="osu">OHIO STATE</span> BEAT <span class="mich">MICHIGAN</span>?</small></h1><p class="counter" aria-live="polite"><strong id="days_count">{formatCount(days)}</strong> <span>DAYS</span></p><p class="last">Last <b class="mich">Michigan</b> win: {lastMichiganWin.longDate} - {lastMichiganWin.score}, {lastMichiganWin.location}.<br />Last <b class="osu">Ohio State</b> win: {lastOhioStateWin.longDate} - {lastOhioStateWin.score}, {lastOhioStateWin.location}.<br /><a class="next-game-link" href="/countdown/"><b>NEXT GAME:</b> <span class={hostClass}>{nextRivalryGame.location}</span> →</a></p></section>
+  <section class="reverse-count" data-reverse-count data-reference-date={lastOhioStateWin.iso} aria-labelledby="reverse-heading"><h2 id="reverse-heading">DAYS SINCE <span class="osu">OHIO STATE</span> BEAT <span class="mich">MICHIGAN</span></h2><p class="reverse-counter" aria-live="polite"><strong id="reverse_days_count">{formatCount(reverseDays)}</strong> <span>DAYS</span></p><p class="last"><a class="reverse-page-link" href="/days-since-ohio-state-beat-michigan/">The Ohio State count on its own page →</a></p></section>
   <section class="stat-box"><div><strong class={newest.winner === 'Ohio State' ? 'osu' : newest.winner === 'Michigan' ? 'mich' : undefined}>{newest.winner === 'Ohio State' ? 'OSU' : newest.winner === 'Michigan' ? 'MICH' : 'TIE'} {newest.wScore}-{newest.lScore}</strong><small>THE GAME, {newest.year} · {newest.location?.toUpperCase()}</small></div><div><strong>{totals.michigan}-{totals.ohioState}-{totals.ties}</strong><small>ALL-TIME SERIES (M-OSU-T), {oldest.year}-{newest.year}</small></div><div><strong class="osu">{since2012.ohioState}-{since2012.michigan}</strong><small>OHIO STATE SINCE 2012</small></div></section>
   <section class="featured-merch" aria-labelledby="merch-heading"><img src="/images/products/state-of-ohio-t-shirt.jpg" alt="State of Ohio T-shirt: a red tee printed with the state of Ohio, a ball carrier's silhouette cut out of it, over the line We know how much this game means to the State of Ohio" /><div><p>RIVALRY LAB MERCH</p><h2 id="merch-heading">STATE OF OHIO <b>T-SHIRT</b></h2><span>FROM THIS YEAR'S GAME: OHIO STATE <b class="tee-score">45-0</b> IN COLUMBUS.</span><a href="https://gwpworkshop.com/products/state-of-ohio-t-shirt" target="_blank" rel="noopener noreferrer" data-track-event="merch_product_opened" data-track-properties={JSON.stringify({ product: 'state-of-ohio-t-shirt', placement: 'home_featured' })}>SHOP THIS YEAR'S TEE →</a></div></section>
   <section class="gwa-ad" aria-labelledby="gwa-ad-heading" data-gwa-ad data-embed-url={gwaFilmEmbedUrl()} data-placement={GWA_PLACEMENT}>
@@ -94,12 +94,10 @@ const hostClass = nextRivalryGame.homeTeam.name.startsWith('Ohio State') ? 'osu'
   const reverseReferenceDate = new Date(reverseCount?.dataset.referenceDate ?? '');
   const count = document.getElementById('days_count');
   const reverse = document.getElementById('reverse_days_count');
-  const currentDate = document.querySelector<HTMLElement>('[data-current-date]');
   const renderCurrentTime = () => {
     const now = new Date();
     if (count) count.textContent = formatCount(calcDaysSince(referenceDate, now));
     if (reverse) reverse.textContent = formatCount(calcDaysSince(reverseReferenceDate, now));
-    if (currentDate) currentDate.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(now);
   };
   renderCurrentTime();
   setInterval(renderCurrentTime, 60_000);
