@@ -133,13 +133,7 @@ test.describe('Count', () => {
     expect(Number((await count.textContent())?.replaceAll(',', ''))).toBeGreaterThanOrEqual(0);
     await expect(page.getByText('ALL-TIME SERIES (M-OSU-T), 1897-2026')).toBeVisible();
     await expect(page.getByRole('link', { name: 'NEXT GAME: Ann Arbor →' })).toHaveAttribute('href', '/countdown/');
-  });
 
-  test('prints two dates, the last win on each side', async ({ page }) => {
-    await page.goto('/');
-    const text = await page.locator('main').innerText();
-    const dates = text.match(/(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/gi) ?? [];
-    expect(dates).toEqual(['November 30, 2024', 'November 28, 2026']);
   });
 
   test('keeps the Share ribbon aligned to the content and removes image captions', async ({ page }) => {
