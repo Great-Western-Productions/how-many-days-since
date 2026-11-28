@@ -184,7 +184,7 @@ test.describe('Count', () => {
 });
 
 test.describe('GWA house ad', () => {
-  test('shows the GWA Day card under the counter without loading YouTube', async ({ page }) => {
+  test('shows the GWA Day card under the tee card without loading YouTube', async ({ page }) => {
     const youtube: string[] = [];
     page.on('request', (request) => { if (/youtube|ytimg|googlevideo/.test(request.url())) youtube.push(request.url()); });
     await page.goto('/');
@@ -194,7 +194,8 @@ test.describe('GWA house ad', () => {
     await expect(ad.locator('img')).toHaveAttribute('src', '/images/gwa/gwa-day-2026.jpg');
     await expect(ad.locator('iframe')).toHaveCount(0);
     const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((section) => section.className.split(' ')[0]));
-    expect(order.indexOf('gwa-ad')).toBe(order.indexOf('stat-box') + 1);
+    expect(order.indexOf('featured-merch')).toBe(order.indexOf('stat-box') + 1);
+    expect(order.indexOf('gwa-ad')).toBe(order.indexOf('featured-merch') + 1);
     expect(youtube).toEqual([]);
   });
 
