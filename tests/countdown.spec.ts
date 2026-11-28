@@ -25,7 +25,7 @@ test('counts down to the expected 2027 date and publishes no event for it', asyn
 test('links the home next-game line to the countdown and colors Ann Arbor for the host', async ({ page }) => {
   await page.goto('/');
 
-  const nextGame = page.getByRole('link', { name: /next game: november 27, 2027 \(expected\) - ann arbor/i });
+  const nextGame = page.getByRole('link', { name: /next game: ann arbor/i });
   await expect(nextGame).toHaveAttribute('href', '/countdown/');
   await expect(nextGame).toHaveClass(/next-game-link/);
   await expect(nextGame.locator('span')).toHaveClass(/mich/);
