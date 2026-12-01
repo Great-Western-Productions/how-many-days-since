@@ -1,4 +1,5 @@
 ---
+const base = Astro.locals.gameBase;
 import ResultBanner from './ResultBanner.astro';
 import '../styles/site.css';
 import '../styles/norwester.css';
@@ -31,7 +32,7 @@ const isHome = canonical === `${site}/`;
 const webSiteSchema = isHome ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'How Many Days Since Michigan Has Beaten Ohio State?', url: site }) : undefined;
 const pageSchema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical });
 const additionalSchema = schema ? JSON.stringify(schema) : undefined;
-const nav = [{ href: '/', label: 'Home', id: 'count', icon: true }, { href: '/countdown/', label: 'COUNTDOWN', id: 'countdown' }, { href: '/preview/', label: 'PREVIEW', id: 'preview' }, { href: '/record/', label: 'THE RECORD', id: 'record' }, { href: '/rivalry-lab/', label: 'RIVALRY LAB', id: 'lab' }, { href: 'https://gwpworkshop.com/collections/rivalry-lab', label: 'MERCH', id: 'merch' }];
+const nav = [{ href: `${base}/`, label: 'Home', id: 'count', icon: true }, { href: `${base}/countdown/`, label: 'COUNTDOWN', id: 'countdown' }, { href: `${base}/preview/`, label: 'PREVIEW', id: 'preview' }, { href: `${base}/record/`, label: 'THE RECORD', id: 'record' }, { href: `${base}/rivalry-lab/`, label: 'RIVALRY LAB', id: 'lab' }, { href: 'https://gwpworkshop.com/collections/rivalry-lab', label: 'MERCH', id: 'merch' }];
 ---
 <!doctype html>
 <html lang="en">

@@ -1,3 +1,5 @@
+import { stripGamePrefix } from './host';
+
 /**
  * The one canonical URL for a page.
  *
@@ -13,7 +15,9 @@ export const SITE_URL = 'https://howmanydayssincemichiganhasbeatenohiostate.com'
 
 /** The trailing-slash path for a request path. The root stays `/`. */
 export function canonicalPath(pathname: string): string {
-  const trimmed = pathname.replace(/\/+$/, '');
+  // `/thegame/x/` on therivalrylab.com is the same page as `/x/` on the long
+  // domain, and the long domain holds the canonical until the flip.
+  const trimmed = stripGamePrefix(pathname).replace(/\/+$/, '');
   return trimmed === '' ? '/' : `${trimmed}/`;
 }
 

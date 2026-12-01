@@ -25,3 +25,12 @@ describe('canonicalUrl', () => {
     expect(canonicalUrl('/record/2024/')).toBe(`${SITE_URL}/record/2024/`);
   });
 });
+
+describe('canonical on the therivalrylab.com layout', () => {
+  it('points /thegame/ pages at the long domain path', () => {
+    expect(canonicalUrl('/thegame/')).toBe(`${SITE_URL}/`);
+    expect(canonicalUrl('/thegame')).toBe(`${SITE_URL}/`);
+    expect(canonicalUrl('/thegame/record/2024/')).toBe(`${SITE_URL}/record/2024/`);
+    expect(canonicalUrl('/thegame/mo-carmen')).toBe(`${SITE_URL}/mo-carmen/`);
+  });
+});

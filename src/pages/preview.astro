@@ -1,4 +1,5 @@
 ---
+const base = Astro.locals.gameBase;
 import SiteShell from '../components/SiteShell.astro';
 import { resultFor } from '../lib/latest-result';
 import {
@@ -43,7 +44,7 @@ const scoreOrder = (winner: TeamId | 'tie'): TeamId[] => (winner === 'michigan' 
 <SiteShell active="preview" title={previewTitle(preview)} description={previewDescription(preview)}>
   <section class="preview">
     <div class="section-title"><h1>THE PREVIEW</h1><span>{kickoff}</span></div>
-    {final && <p class="final-line" data-testid="preview-final"><b class={final.team}>FINAL: {final.headline}.</b> This preview was written before the game. <a href={`/record/${final.year}/`}>The {final.year} game →</a></p>}
+    {final && <p class="final-line" data-testid="preview-final"><b class={final.team}>FINAL: {final.headline}.</b> This preview was written before the game. <a href={`${base}/record/${final.year}/`}>The {final.year} game →</a></p>}
 
     <section class="teams" aria-label="Records entering the game">
       {TEAM_IDS.map((teamId) => (
@@ -97,7 +98,7 @@ const scoreOrder = (winner: TeamId | 'tie'): TeamId[] => (winner === 'michigan' 
       <p class="summary" data-testid="twins-summary">A matchup is how the two teams came in: each team's record, its points scored and allowed per game, and the site.{twins.length > 0 && <>{' '}{twins.length === 1 ? 'This is the past meeting' : `These are the ${twins.length} past meetings`} nearest this year's on those numbers. {twinSummary(twins)}</>}</p>
       <div class="twins">
         {twins.map((twin) => (
-          <a class="twin" href={`/record/${twin.season}/`} data-track-event="record_game_opened" data-track-properties={JSON.stringify({ game_year: twin.season })}>
+          <a class="twin" href={`${base}/record/${twin.season}/`} data-track-event="record_game_opened" data-track-properties={JSON.stringify({ game_year: twin.season })}>
             <strong>{twin.season}</strong>
             <small>OHIO STATE {formatRecord(twin.records['ohio-state'])} · MICHIGAN {formatRecord(twin.records.michigan)} · {cityFor(twin.homeTeamId).toUpperCase()}</small>
             <b>{scoreOrder(twin.winner).map((teamId, index) => <>{index > 0 && ', '}<span class={teamClass(teamId)}>{TEAM_NAMES[teamId]} {twin.score[teamId]}</span></>)}</b>

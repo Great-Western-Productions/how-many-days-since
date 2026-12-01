@@ -1,4 +1,5 @@
 ---
+const base = Astro.locals.gameBase;
 import SiteShell from '../components/SiteShell.astro';
 import { SITE_URL, canonicalUrl } from '../lib/canonical';
 import { countdownDescription, countdownTitle, gameEventSchema, gamePhase, kickoffInSentence, kickoffLine } from '../lib/game-event';
@@ -39,7 +40,7 @@ const kickoffSet = !/TBA/.test(nextRivalryGame.time);
       <p class="game-status-word">FINAL</p>
       <p class="game-status-copy">The Game is over. The result goes on the counts shortly.</p>
     </div>
-    <p class="count-links" data-phase-show="in-progress final"><a href="/">Days since Michigan beat Ohio State →</a><a href="/days-since-ohio-state-beat-michigan/">Days since Ohio State beat Michigan →</a></p>
+    <p class="count-links" data-phase-show="in-progress final"><a href={`${base}/`}>Days since Michigan beat Ohio State →</a><a href={`${base}/days-since-ohio-state-beat-michigan/`}>Days since Ohio State beat Michigan →</a></p>
   </section>
 </SiteShell>
 

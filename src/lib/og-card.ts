@@ -10,6 +10,7 @@
  */
 import games from '../data/rivalry-games.json';
 import { calcDaysSince } from './days';
+import { stripGamePrefix } from './host';
 import { lastMichiganWin, lastOhioStateWin } from './rivalry-anchors';
 import { nextGameDateLabel, nextRivalryGame } from './next-rivalry-game';
 import { gamePhase, kickoffInSentence, nextPhaseChange } from './game-event';
@@ -208,7 +209,7 @@ export function ogCacheSeconds(pathname: string, now: Date = new Date()): number
 
 /** Drops the trailing slash Astro leaves on some URLs, so `/record/` maps too. */
 function normalizePath(pathname: string): string {
-  const trimmed = pathname.replace(/\/+$/, '');
+  const trimmed = stripGamePrefix(pathname).replace(/\/+$/, '');
   return trimmed === '' ? '/' : trimmed;
 }
 

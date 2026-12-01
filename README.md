@@ -63,6 +63,18 @@ Setting only one of the two leaves half the site untagged, and the half that
 keeps working makes the gap easy to miss. `/record/1950/` is the page to check
 after a deploy.
 
+## Two hostnames, one build
+
+The container answers on the long domain and on therivalrylab.com. On the long domain The Game is the root of the site. On therivalrylab.com The Game lives under `/thegame/`, and the root is reserved for the platform.
+
+- `src/middleware.ts` reads the request host (`X-Forwarded-Host`, then `Host`). On therivalrylab.com it rewrites `/thegame/...` to the shared route and sets `Astro.locals.gameBase` to `/thegame`. Elsewhere `gameBase` is empty. The logic is in `src/lib/host.ts`.
+- Internal page links are written `${base}/record/`, with `base = Astro.locals.gameBase`. The record and team-season pages render per request for that reason, and `astro.config.mjs` lists them for the sitemap.
+- Assets (`/style.css`, images) and the `/api/` and `/og/` endpoints keep their root paths on both hosts.
+- Every canonical points at the long domain, whichever host served the page (`src/lib/canonical.ts` drops the `/thegame` prefix).
+- `src/data/redirect-map.json` holds the long-domain-to-therivalrylab.com map for the later flip. Nothing reads it yet.
+
+Both hostnames must reach the container with the original host forwarded (`Host` or `X-Forwarded-Host`).
+
 ## Rivalry Lab snapshot refresh
 
 The public site consumes a reduced, derived snapshot from the private historical-model workspace. It never imports the warehouse, CFBD credentials, or purchased data packages.

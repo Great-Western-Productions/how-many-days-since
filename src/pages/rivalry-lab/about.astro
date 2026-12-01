@@ -1,4 +1,5 @@
 ---
+const base = Astro.locals.gameBase;
 import SiteShell from '../../components/SiteShell.astro';
 
 const title = 'Rivalry Lab Methodology | Ohio State vs Michigan Historical Simulator';
@@ -13,7 +14,7 @@ const description = 'How Rivalry Lab labels observed history, derives cross-era 
         <h1>HOW RIVALRY LAB WORKS</h1>
         <p class="methodology-lede">Rivalry Lab is a historical matchup simulator, not a record book or a prediction service. It keeps the source of each claim visible: observed history, derived ratings, or synthetic game output.</p>
       </div>
-      <a class="method-primary" href="/rivalry-lab/">OPEN THE LAB</a>
+      <a class="method-primary" href={`${base}/rivalry-lab/`}>OPEN THE LAB</a>
     </header>
 
     <section class="method-section" aria-labelledby="evidence-heading">
@@ -101,7 +102,7 @@ const description = 'How Rivalry Lab labels observed history, derives cross-era 
     </section>
 
     <footer class="methodology-footer">
-      <a class="method-primary" href="/rivalry-lab/">BUILD A MATCHUP</a>
+      <a class="method-primary" href={`${base}/rivalry-lab/`}>BUILD A MATCHUP</a>
       <p>Look for the observed, derived, and simulated labels throughout the Lab.</p>
     </footer>
   </article>
