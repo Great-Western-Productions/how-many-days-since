@@ -100,6 +100,24 @@ test.describe('Record', () => {
     }
   });
 
+  test('shows the Team Seasons and Advanced Boxscore panels on a year with snapshot data', async ({ page }) => {
+    await page.goto('/record/2018/');
+
+    await expect(page.getByRole('heading', { name: 'TEAM SEASONS' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'ADVANCED BOXSCORE' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'CFBD ADVANCED BOX SCORE' })).toBeVisible();
+  });
+
+  test('omits the Team Seasons and Advanced Boxscore panels on a year the snapshot lacks', async ({ page }) => {
+    await page.goto('/record/1965/');
+
+    await expect(page.getByTestId('game-facts')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'TEAM SEASONS' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'ADVANCED BOXSCORE' })).toHaveCount(0);
+    await expect(page.getByText('is not in the public snapshot')).toHaveCount(0);
+    await expect(page.getByText('is not included in the public snapshot')).toHaveCount(0);
+  });
+
   test('names both teams on a tied meeting outside the hero', async ({ page }) => {
     const summary = 'The 1992 Ohio State-Michigan rivalry meeting: Ohio State 13, Michigan 13 (tie).';
     await page.goto('/record/1992/');
@@ -133,10 +151,14 @@ test.describe('Record', () => {
 
       await expect(page.getByTestId('game-facts')).toContainText('Ohio State rank');
       await expect(page.getByTestId('game-facts')).toContainText('Michigan rank');
-      // Covered seasons link; uncovered ones say so. Both name the team.
-      await expect(page.getByTestId('team-seasons')).toContainText(`Ohio State ${year} season`);
-      await expect(page.getByTestId('team-seasons')).toContainText(`Michigan ${year} season`);
-      await expect(page.getByTestId('team-seasons')).not.toContainText('Tie');
+      // Covered seasons link and name the team; years before the snapshot carry no panel.
+      if (year >= 1970) {
+        await expect(page.getByTestId('team-seasons')).toContainText(`Ohio State ${year} season`);
+        await expect(page.getByTestId('team-seasons')).toContainText(`Michigan ${year} season`);
+        await expect(page.getByTestId('team-seasons')).not.toContainText('Tie');
+      } else {
+        await expect(page.getByTestId('team-seasons')).toHaveCount(0);
+      }
     }
   });
 
