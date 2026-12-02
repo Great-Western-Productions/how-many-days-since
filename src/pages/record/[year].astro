@@ -4,6 +4,8 @@ import games from '../../data/rivalry-games.json';
 import { formatSeasonRank, rivalrySnapshot, validationGameFor, type TeamId } from '../../lib/rivalry-snapshot';
 import { formatClock, formatPerGame, formatRate, formatRecord, formatScoringMargin, meetingSides, sideClass, teamSeasonFor, type RivalrySide } from '../../lib/rivalry-archive';
 import { calculateRivalryRecord } from '../../lib/rivalry-record';
+import { recordEventSchema } from '../../lib/record-event';
+import { canonicalUrl } from '../../lib/canonical';
 
 export const prerender = true;
 export function getStaticPaths() { return games.map((game) => ({ params: { year: String(game.year) }, props: { game } })); }
@@ -73,9 +75,10 @@ const droughtRow = rivalryRecord.droughtHistory.find((entry) => entry.game.year 
 const endedDrought = rivalryRecord.completedDroughts.find((drought) => drought.nextWin.year === game.year);
 const days = new Intl.NumberFormat('en-US');
 const formatDays = (value: number) => `${days.format(Math.round(value))} DAYS`;
+const eventSchema = recordEventSchema(game, canonicalUrl(Astro.url.pathname));
 ---
 
-<SiteShell active="record" title={`${game.year} ${firstSide.team} vs ${secondSide.team} | Ohio State-Michigan`} description={`The ${game.year} Ohio State-Michigan rivalry meeting: ${scoreline}${tie ? ' (tie)' : ''}.`}>
+<SiteShell active="record" title={`${game.year} ${firstSide.team} vs ${secondSide.team} | Ohio State-Michigan`} description={`The ${game.year} Ohio State-Michigan rivalry meeting: ${scoreline}${tie ? ' (tie)' : ''}.`} schema={eventSchema ?? undefined}>
   <article class="archive-page game-archive">
     <a class="archive-back" href="/record/">← EVERY MEETING</a>
     <header class="game-hero"><span>RIVALRY MEETING · {game.year}</span><h1 data-testid="game-score"><span class={winnerClass}>{game.winner.toUpperCase()}</span> {game.wScore}<i>–</i>{game.lScore} <span class={loserClass}>{game.loser.toUpperCase()}</span></h1><small>{game.date ?? 'DATE NOT REPORTED'} · {game.location ?? 'LOCATION NOT REPORTED'}{game.notes ? ` · ${game.notes}` : ''}</small></header>
