@@ -2,7 +2,7 @@
 import SiteShell from '../../components/SiteShell.astro';
 import games from '../../data/rivalry-games.json';
 import { formatSeasonRank, rivalrySnapshot, validationGameFor, type TeamId } from '../../lib/rivalry-snapshot';
-import { formatClock, formatPerGame, formatRate, formatRecord, formatScoringMargin, meetingSides, sideClass, teamSeasonFor, type RivalrySide } from '../../lib/rivalry-archive';
+import { formatClock, formatPerGame, formatRate, formatRecord, formatScoringMargin, meetingPanels, meetingSides, sideClass, teamSeasonFor, type RivalrySide } from '../../lib/rivalry-archive';
 import { calculateRivalryRecord } from '../../lib/rivalry-record';
 
 export const prerender = true;
@@ -20,6 +20,7 @@ const loserClass = sideClass(game.loser as RivalrySide);
 // keeps the record's own words.
 const [firstSide, secondSide] = meetingSides(game);
 const teamSeasons = [firstSide, secondSide].map((side) => ({ side, season: teamSeasonFor(side.teamId, game.year) }));
+const panels = meetingPanels(game.year);
 const cfbdGame = rivalrySnapshot.rivalryGames.find((entry) => entry.season === game.year);
 const index = games.findIndex((entry) => entry.year === game.year);
 const nextMeeting = index > 0 ? games[index - 1] : undefined;
@@ -108,8 +109,8 @@ const formatDays = (value: number) => `${days.format(Math.round(value))} DAYS`;
       </dl>
       <p class="source-note">This meeting was held out of the fit that produced these numbers, so the expected scores are a forecast rather than a line drawn through a result the model had already seen. Model version {rivalrySnapshot.validation.modelVersion}.</p>
     </section>}
-    <section class="archive-panel"><div class="section-title"><h2>TEAM SEASONS</h2><span>PUBLIC SNAPSHOT</span></div><div class="team-links" data-testid="team-seasons">{teamSeasons.map(({ side, season }) => season ? <a class={sideClass(side.team)} href={`/teams/${side.teamId}/${game.year}/`} aria-label={`${side.team} ${game.year} season`} data-track-event="team_season_opened" data-track-properties={JSON.stringify({ team: side.teamId, season: game.year })}>{side.team} {game.year} season →</a> : <p>{side.team} {game.year} season profile is not in the public snapshot.</p>)}</div></section>
-    <section class="archive-panel"><div class="section-title"><h2>ADVANCED BOXSCORE</h2><span>EXTERNAL SOURCE</span></div>{cfbdGame ? <p><a class="archive-button" href={cfbdGame.cfbdBoxscoreUrl} target="_blank" rel="noopener noreferrer" data-track-event="cfbd_boxscore_opened" data-track-properties={JSON.stringify({ game_year: game.year })}>CFBD ADVANCED BOX SCORE →</a></p> : <p>Advanced boxscore data is not included in the public snapshot for this meeting.</p>}</section>
+    {panels.teamSeasons && <section class="archive-panel"><div class="section-title"><h2>TEAM SEASONS</h2><span>PUBLIC SNAPSHOT</span></div><div class="team-links" data-testid="team-seasons">{teamSeasons.map(({ side, season }) => season ? <a class={sideClass(side.team)} href={`/teams/${side.teamId}/${game.year}/`} aria-label={`${side.team} ${game.year} season`} data-track-event="team_season_opened" data-track-properties={JSON.stringify({ team: side.teamId, season: game.year })}>{side.team} {game.year} season →</a> : <p>{side.team} {game.year} season profile is not in the public snapshot.</p>)}</div></section>}
+    {cfbdGame && <section class="archive-panel"><div class="section-title"><h2>ADVANCED BOXSCORE</h2><span>EXTERNAL SOURCE</span></div><p><a class="archive-button" href={cfbdGame.cfbdBoxscoreUrl} target="_blank" rel="noopener noreferrer" data-track-event="cfbd_boxscore_opened" data-track-properties={JSON.stringify({ game_year: game.year })}>CFBD ADVANCED BOX SCORE →</a></p></section>}
     <nav class="meeting-nav" aria-label="Adjacent rivalry meetings">{nextMeeting && <a href={`/record/${nextMeeting.year}/`}>NEXT MEETING: {nextMeeting.year} →</a>}{previousMeeting && <a href={`/record/${previousMeeting.year}/`}>← PREVIOUS MEETING: {previousMeeting.year}</a>}</nav>
   </article>
 </SiteShell>
