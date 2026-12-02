@@ -34,6 +34,11 @@ export const formatClock = (seconds: number | null | undefined) => {
 };
 export const teamNameFor = (teamId: TeamId): RivalryTeam => teamId === 'ohio-state' ? 'Ohio State' : 'Michigan';
 export const teamSeasonFor = (teamId: TeamId, season: number): TeamSeasonSnapshot | undefined => rivalrySnapshot.ratings.teamSeasons.find((entry) => entry.teamId === teamId && entry.season === season);
+/** Which snapshot-backed panels a meeting's page carries: the team seasons when either side has a profile, the boxscore when the snapshot lists the game. */
+export const meetingPanels = (year: number) => ({
+  teamSeasons: (['ohio-state', 'michigan'] as const).some((teamId) => teamSeasonFor(teamId, year) !== undefined),
+  boxscore: rivalrySnapshot.rivalryGames.some((entry) => entry.season === year),
+});
 export const formatRecord = ({ wins, losses, ties }: Pick<TeamSeasonSnapshot, 'wins' | 'losses' | 'ties'>) => `${wins}-${losses}${ties ? `-${ties}` : ''}`;
 
 /** One team's half of a meeting: who they are, what they scored, how they were ranked. */

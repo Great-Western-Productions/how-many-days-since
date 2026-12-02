@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import games from '../../data/rivalry-games.json';
-import { formatClock, formatPerGame, formatRate, formatScoringMargin, meetingSides, sideClass, sideTone, type RivalrySide } from '../rivalry-archive';
+import { formatClock, meetingPanels, formatPerGame, formatRate, formatScoringMargin, meetingSides, sideClass, sideTone, type RivalrySide } from '../rivalry-archive';
 
 const tiedGames = games.filter((game) => game.winner === 'Tie');
 
@@ -113,5 +113,15 @@ describe('formatClock', () => {
 
   it('passes a missing observation through untouched', () => {
     expect(formatClock(null)).toBeNull();
+  });
+});
+
+describe('meetingPanels', () => {
+  it('shows both panels for a year the snapshot covers', () => {
+    expect(meetingPanels(2018)).toEqual({ teamSeasons: true, boxscore: true });
+  });
+
+  it('shows neither panel for a year before the snapshot starts', () => {
+    expect(meetingPanels(1965)).toEqual({ teamSeasons: false, boxscore: false });
   });
 });
