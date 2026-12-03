@@ -27,6 +27,9 @@ export const formatPerGame = (value: number | null | undefined, digits = 1) => v
 /** Snapshot rates are stored as fractions of one. */
 export const formatRate = (value: number | null | undefined, digits = 1) => value === null || value === undefined ? null : `${(value * 100).toFixed(digits)}%`;
 /** `possessionSecondsPerGame` is a raw second count. */
+/** The record stores a meeting's month and day; the Game Facts date adds the meeting year. */
+export const formatGameDate = (date: string | null | undefined, year: number) => date ? `${date}, ${year}` : null;
+
 export const formatClock = (seconds: number | null | undefined) => {
   if (seconds === null || seconds === undefined) return null;
   const whole = Math.round(seconds);

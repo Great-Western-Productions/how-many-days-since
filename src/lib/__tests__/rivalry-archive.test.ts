@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import games from '../../data/rivalry-games.json';
-import { formatClock, formatPerGame, formatRate, formatScoringMargin, meetingSides, sideClass, sideTone, type RivalrySide } from '../rivalry-archive';
+import { formatClock, formatGameDate, formatPerGame, formatRate, formatScoringMargin, meetingSides, sideClass, sideTone, type RivalrySide } from '../rivalry-archive';
 
 const tiedGames = games.filter((game) => game.winner === 'Tie');
 
@@ -113,5 +113,21 @@ describe('formatClock', () => {
 
   it('passes a missing observation through untouched', () => {
     expect(formatClock(null)).toBeNull();
+  });
+});
+
+describe('formatGameDate', () => {
+  it('adds the meeting year to the record\'s month and day', () => {
+    expect(formatGameDate('Nov 20', 1965)).toBe('Nov 20, 1965');
+    expect(formatGameDate('Nov 28', 2026)).toBe('Nov 28, 2026');
+  });
+
+  it('keeps a missing date missing', () => {
+    expect(formatGameDate(undefined, 1965)).toBeNull();
+    expect(formatGameDate(null, 1965)).toBeNull();
+  });
+
+  it('gives every archived meeting a month, day and year', () => {
+    for (const game of games) expect(formatGameDate(game.date, game.year)).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
   });
 });

@@ -58,7 +58,7 @@ test.describe('Record', () => {
     );
     await expect(page.getByTestId('game-score')).toContainText('OHIO STATE 27');
     await expect(page.getByTestId('game-score')).toContainText('9 MICHIGAN');
-    await expect(page.getByTestId('game-facts')).toContainText('Nov 29');
+    await expect(page.getByTestId('game-facts')).toContainText('Nov 29, 2025');
     await expect(page.getByTestId('game-facts')).toContainText('Ann Arbor');
     await expect(page.getByRole('link', { name: 'Ohio State 2025 season' })).toHaveAttribute('href', '/teams/ohio-state/2025/');
     await expect(page.getByRole('link', { name: 'Michigan 2025 season' })).toHaveAttribute('href', '/teams/michigan/2025/');
@@ -67,11 +67,19 @@ test.describe('Record', () => {
     await expect(page.getByRole('link', { name: /next meeting: 2026/i })).toHaveAttribute('href', '/record/2026/');
   });
 
+  test('prints the year in the Date fact and leaves the hero line as it was', async ({ page }) => {
+    await page.goto('/record/1965/');
+
+    await expect(page.getByTestId('game-facts').locator('div', { has: page.getByText('Date', { exact: true }) }).locator('dd')).toHaveText('Nov 20, 1965');
+    await expect(page.locator('.game-hero small')).toContainText('Nov 20 · Ann Arbor');
+    await expect(page.locator('.game-hero small')).not.toContainText('1965');
+  });
+
   test('renders the 2026 meeting from the record', async ({ page }) => {
     await page.goto('/record/2026/');
 
     await expect(page).toHaveTitle(/2026 Ohio State vs Michigan/i);
-    await expect(page.getByTestId('game-facts')).toContainText('Nov 28');
+    await expect(page.getByTestId('game-facts')).toContainText('Nov 28, 2026');
     await expect(page.getByTestId('game-facts')).toContainText('Columbus');
     await expect(page.getByRole('link', { name: /previous meeting: 2025/i })).toHaveAttribute('href', '/record/2025/');
     expect((await page.request.get('/og/record/2026.png')).status()).toBe(200);
