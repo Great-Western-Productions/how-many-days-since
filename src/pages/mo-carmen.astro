@@ -1,4 +1,5 @@
 ---
+const base = Astro.locals.gameBase;
 import {
   OG_IMAGE_HEIGHT,
   OG_IMAGE_TYPE,
@@ -131,7 +132,7 @@ const gaMeasurementId = import.meta.env.GA_MEASUREMENT_ID ?? process.env.GA_MEAS
     </div>
     
     <nav id="bottom-nav">
-      <a href="/">← Back to the Count</a>
+      <a href={`${base}/`}>← Back to the Count</a>
     </nav>
     
     <div id="footer">

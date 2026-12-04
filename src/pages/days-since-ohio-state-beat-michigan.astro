@@ -1,4 +1,5 @@
 ---
+const base = Astro.locals.gameBase;
 import SiteShell from '../components/SiteShell.astro';
 import games from '../data/rivalry-games.json';
 import { calcDaysSince } from '../lib/days';
@@ -38,14 +39,14 @@ const faqSchema = {
 const hostClass = nextRivalryGame.homeTeam.name.startsWith('Ohio State') ? 'osu' : 'mich';
 ---
 <SiteShell title={title} description={description} schema={faqSchema}>
-  <section class="count" data-osu-count data-reference-date={lastOhioStateWin.iso}><h1>HOW MANY DAYS SINCE <span class="osu">OHIO STATE</span> BEAT <span class="mich">MICHIGAN</span>?</h1><p class="date" data-current-date>{date}</p><p class="counter" aria-live="polite"><strong id="osu_days_count">{formatCount(days)}</strong> <span>DAYS</span></p><p class="last">Last <b class="osu">Ohio State</b> win: {lastOhioStateWin.longDate} - {lastOhioStateWin.score}, {lastOhioStateWin.location}.<br /><a class="next-game-link" href="/countdown/"><b>NEXT GAME:</b> {nextGameDateLabel(nextRivalryGame)} - <span class={hostClass}>{nextRivalryGame.location}</span>.</a></p></section>
+  <section class="count" data-osu-count data-reference-date={lastOhioStateWin.iso}><h1>HOW MANY DAYS SINCE <span class="osu">OHIO STATE</span> BEAT <span class="mich">MICHIGAN</span>?</h1><p class="date" data-current-date>{date}</p><p class="counter" aria-live="polite"><strong id="osu_days_count">{formatCount(days)}</strong> <span>DAYS</span></p><p class="last">Last <b class="osu">Ohio State</b> win: {lastOhioStateWin.longDate} - {lastOhioStateWin.score}, {lastOhioStateWin.location}.<br /><a class="next-game-link" href={`${base}/countdown/`}><b>NEXT GAME:</b> {nextGameDateLabel(nextRivalryGame)} - <span class={hostClass}>{nextRivalryGame.location}</span>.</a></p></section>
   <section class="stat-box"><div><strong class={newest.winner === 'Ohio State' ? 'osu' : newest.winner === 'Michigan' ? 'mich' : undefined}>{newest.winner === 'Ohio State' ? 'OSU' : newest.winner === 'Michigan' ? 'MICH' : 'TIE'} {newest.wScore}-{newest.lScore}</strong><small>THE GAME, {newest.year} · {newest.location?.toUpperCase()}</small></div><div><strong class="osu">{since2012.ohioState}-{since2012.michigan}</strong><small>OSU VS MICHIGAN SINCE 2012</small></div><div><strong>{totals.ohioState}-{totals.michigan}-{totals.ties}</strong><small>ALL-TIME SERIES (OSU-M-T), {oldest.year}-{newest.year}</small></div></section>
   <section class="osu-faq">
     <h2>How many days since OSU beat Michigan?</h2>
     <p>{countAnswer}</p>
     <h2>When did Ohio State last beat Michigan?</h2>
     <p>{lastWinAnswer}</p>
-    <p class="osu-faq-other">Counting the other way? See the <a href="/">days since Michigan beat Ohio State</a>.</p>
+    <p class="osu-faq-other">Counting the other way? See the <a href={`${base}/`}>days since Michigan beat Ohio State</a>.</p>
   </section>
 </SiteShell>
 

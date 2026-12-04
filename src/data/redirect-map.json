@@ -1,0 +1,19 @@
+{
+  "note": "Redirect map for the flip (WORKSHOP-16 step 4). Data only: nothing reads this file and no redirect is live. When Josh approves the flip, the long domain answers each request with a permanent redirect to the same path under /thegame/ on therivalrylab.com.",
+  "from": "https://howmanydayssincemichiganhasbeatenohiostate.com",
+  "to": "https://therivalrylab.com",
+  "status": 301,
+  "exact": [
+    { "from": "/", "to": "/thegame/" }
+  ],
+  "prefixes": [
+    { "from": "/countdown/", "to": "/thegame/countdown/" },
+    { "from": "/days-since-ohio-state-beat-michigan/", "to": "/thegame/days-since-ohio-state-beat-michigan/" },
+    { "from": "/mo-carmen/", "to": "/thegame/mo-carmen/" },
+    { "from": "/preview/", "to": "/thegame/preview/" },
+    { "from": "/record/", "to": "/thegame/record/" },
+    { "from": "/rivalry-lab/", "to": "/thegame/rivalry-lab/" },
+    { "from": "/teams/", "to": "/thegame/teams/" }
+  ],
+  "passthrough": ["/api/", "/og/"]
+}
