@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import games from '../../data/rivalry-games.json';
-import { formatClock, formatGameDate, formatPerGame, formatRate, formatScoringMargin, meetingSides, sideClass, sideTone, type RivalrySide } from '../rivalry-archive';
+import { formatClock, formatGameDate, meetingPanels, formatPerGame, formatRate, formatScoringMargin, meetingSides, sideClass, sideTone, type RivalrySide } from '../rivalry-archive';
 
 const tiedGames = games.filter((game) => game.winner === 'Tie');
 
@@ -129,5 +129,15 @@ describe('formatGameDate', () => {
 
   it('gives every archived meeting a month, day and year', () => {
     for (const game of games) expect(formatGameDate(game.date, game.year)).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
+  });
+});
+
+describe('meetingPanels', () => {
+  it('shows both panels for a year the snapshot covers', () => {
+    expect(meetingPanels(2018)).toEqual({ teamSeasons: true, boxscore: true });
+  });
+
+  it('shows neither panel for a year before the snapshot starts', () => {
+    expect(meetingPanels(1965)).toEqual({ teamSeasons: false, boxscore: false });
   });
 });
