@@ -30,10 +30,11 @@ function isoDate(year: number, date: string | null): string | null {
 
 /**
  * `null` without a readable date, since `startDate` is the one field an event
- * cannot do without. `location` is left out with no location in the record, and
+ * cannot do without. The record holds a date and no kickoff time, so `endDate`
+ * is the start date. `location` is left out with no location in the record, and
  * `homeTeam` and `awayTeam` with a location that does not name a home campus.
  */
-export function recordEventSchema(game: RecordGame, url: string) {
+export function recordEventSchema(game: RecordGame, page: { url: string; image: string }) {
   const startDate = isoDate(game.year, game.date);
   if (!startDate) return null;
   const sides = game.location ? HOME_BY_LOCATION[game.location] : undefined;
@@ -41,9 +42,12 @@ export function recordEventSchema(game: RecordGame, url: string) {
     '@context': 'https://schema.org' as const,
     '@type': 'SportsEvent' as const,
     name: `Ohio State vs. Michigan, ${game.year}`,
-    url,
+    url: page.url,
+    image: page.image,
     sport: 'Football',
     startDate,
+    endDate: startDate,
+    eventStatus: 'https://schema.org/EventScheduled' as const,
     ...(game.location && {
       location: {
         '@type': 'Place' as const,

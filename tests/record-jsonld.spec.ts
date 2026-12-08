@@ -45,3 +45,14 @@ test('the generic WebPage block stays alongside the event', async ({ page }) => 
   const types = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? '')['@type']));
   expect(types).toEqual(['WebPage', 'SportsEvent']);
 });
+
+for (const [year, start] of [[1984, '1984-11-17'], [2006, '2006-11-18'], [2026, '2026-11-28']] as const) {
+  test(`${year} carries endDate, image and eventStatus`, async ({ page }) => {
+    const event = await sportsEvent(page, year);
+    expect(event.startDate).toBe(start);
+    expect(event.endDate).toBe(start);
+    expect(event.image).toBe(`${SITE}/og/record/${year}.png`);
+    expect(event.eventStatus).toBe('https://schema.org/EventScheduled');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', event.image);
+  });
+}
