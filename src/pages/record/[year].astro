@@ -6,7 +6,8 @@ import { formatSeasonRank, rivalrySnapshot, validationGameFor, type TeamId } fro
 import { formatClock, formatGameDate, formatPerGame, formatRate, formatRecord, formatScoringMargin, meetingPanels, meetingSides, sideClass, teamSeasonFor, type RivalrySide } from '../../lib/rivalry-archive';
 import { calculateRivalryRecord } from '../../lib/rivalry-record';
 import { recordEventSchema } from '../../lib/record-event';
-import { canonicalUrl } from '../../lib/canonical';
+import { canonicalUrl, SITE_URL } from '../../lib/canonical';
+import { ogImagePathFor } from '../../lib/og-card';
 
 // Server-rendered so the links follow the request's host (`Astro.locals.gameBase`).
 // A prerendered page would carry the long domain's root-relative links onto
@@ -80,7 +81,10 @@ const droughtRow = rivalryRecord.droughtHistory.find((entry) => entry.game.year 
 const endedDrought = rivalryRecord.completedDroughts.find((drought) => drought.nextWin.year === game.year);
 const days = new Intl.NumberFormat('en-US');
 const formatDays = (value: number) => `${days.format(Math.round(value))} DAYS`;
-const eventSchema = recordEventSchema(game, canonicalUrl(Astro.url.pathname));
+const eventSchema = recordEventSchema(game, {
+  url: canonicalUrl(Astro.url.pathname),
+  image: new URL(ogImagePathFor(Astro.url.pathname), SITE_URL).toString(),
+});
 ---
 
 <SiteShell active="record" title={`${game.year} ${firstSide.team} vs ${secondSide.team} | Ohio State-Michigan`} description={`The ${game.year} Ohio State-Michigan rivalry meeting: ${scoreline}${tie ? ' (tie)' : ''}.`} schema={eventSchema ?? undefined}>
